@@ -26,6 +26,11 @@ Portable: no host-specific paths, no required agent, model or provider. See
   ownership table: one authoritative owner per concern, reuse before extension,
   and no capability the vision assigns elsewhere. If a change would conflict with
   the vision, stop and raise it with the human instead of widening scope quietly.
+- Dev Kit is the integration and delivery layer. Do not move canonical general
+  engineering knowledge, language-specific policies or unrelated skills into this
+  repository; use the owners and composition boundary in the
+  [vision](docs/vision.md#ecosystem-architecture). The existing overlay remains a
+  supported baseline until an approved migration replaces its overlapping roles.
 - The roadmap records direction, not scope. **It does not authorize implementation
   of any milestone after v0.1.** Starting a milestone is a human decision, and its
   actionable scope is an approved OpenSpec change.
@@ -50,8 +55,10 @@ Portable: no host-specific paths, no required agent, model or provider. See
 - Small documentation fixes, typo corrections and routine administrative
   maintenance need no OpenSpec change unless they alter behavioral requirements or
   approved scope.
-- `AGENTS.md` owns engineering rules, ADRs own architectural rationale, and
-  OpenSpec owns what the system must do; see
+- `AGENTS.md` owns this project's working instructions and routes to adopted
+  engineering policy; it is not the canonical source of ecosystem-wide engineering
+  knowledge. ADRs own architectural rationale, and OpenSpec owns what the system
+  must do; see
   [OpenSpec, AGENTS.md and ADRs](docs/explanation/openspec-and-agents.md).
 - Prefer deterministic testing and validation.
 - Keep documentation synchronized with implementation.
@@ -131,8 +138,9 @@ Portable: no host-specific paths, no required agent, model or provider. See
   configuration. They never become shared engineering rules, because a shared rule
   must outlive the account and the release that made it convenient.
 - Configuration examples under `examples/agents/` are credential-free and inert.
-  The devkit documents and configures harnesses; it does not launch, route or
-  authenticate them.
+  The current baseline documents and configures harnesses; it does not launch,
+  route or authenticate them. Future orchestration must use approved native
+  integrations without taking over credential ownership.
 - See the [agent configuration reference](docs/reference/agent-configuration.md).
 
 ## Changelog

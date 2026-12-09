@@ -1,11 +1,13 @@
 # ai-devkit
 
-`ai-devkit` is a portable, versioned collection of development configurations,
-engineering rules, documentation and a small project overlay. It composes
-maintained tools rather than implementing a development framework.
+`ai-devkit` is a portable, versioned integration platform whose strategic goal is
+an end-to-end, configured system for autonomous software delivery. It composes
+independent engineering kits, native agent harnesses and an existing orchestrator
+rather than implementing a development framework or owning all engineering knowledge.
 
-It targets developers building small Python applications and scripts with coding
-agents who want reproducible toolchains and explicit standards.
+The current v0.1 baseline is a development foundation for small Python scripts and
+applications. The integrated autonomous system, including a configured local or
+server/VPS orchestrator, is the target, not a capability available today.
 
 ## Philosophy: Reuse → Configure → Extend → Build
 
@@ -14,13 +16,18 @@ agents who want reproducible toolchains and explicit standards.
 3. **Extend** it only where the maintained behavior stops.
 4. **Build** only project-specific policy.
 
-Custom code is the last resort.
+Custom code and original knowledge are the last resort: reuse maintained tools,
+standards and Agent Skills before writing new ones.
 
 ## Vision and roadmap
 
 The target is autonomous software delivery, not merely more productive manual
 coding: a person states a requirement, answers the questions that genuinely need
 a human, authorizes what carries real consequence, and accepts delivered software.
+Dev Kit will integrate the independent general engineering, language, documentation
+and planning capabilities with an evaluated orchestrator (Cezar or another suitable
+maintained solution). See the [ecosystem architecture](docs/vision.md#ecosystem-architecture)
+for the source-ownership boundaries; the separate general engineering kit is planned.
 
 - [docs/vision.md](docs/vision.md) — mission, the target autonomous lifecycle,
   human approval boundaries, ownership boundaries, non-goals and how success is
@@ -200,6 +207,7 @@ The documentation site uses Diátaxis and is built with Zensical
 - [Lessons from `_ai_project_template`](docs/explanation/lessons-from-ai-project-template.md) — what was retained, adapted, delegated, deferred and rejected.
 - [ADR 0001](docs/explanation/decisions/0001-minimal-devkit.md) — design rationale.
 - [ADR 0002](docs/explanation/decisions/0002-script-project-overlay.md) — overlay scope and provenance.
+- [ADR 0003](docs/explanation/decisions/0003-ecosystem-composition.md) — strategic integration and independent capability ownership.
 - [Historical ai-devkit v0.1 implementation plan](docs/plans/ai-devkit-v0.1.md) — the implementation record for the implemented baseline; its backlog is spent.
 - [v0.1.0 release notes](docs/releases/v0.1.0.md) — what v0.1 delivers, what it does not, and how the release tag is published.
 - [v0.1.0 acceptance report](docs/releases/v0.1.0-acceptance-report.md) — per-scenario evidence, environments and the user-provided live sessions.

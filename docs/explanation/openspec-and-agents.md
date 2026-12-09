@@ -6,17 +6,22 @@ different lifespan.
 
 | Artifact | Answers | Written by | Changes when |
 |---|---|---|---|
-| `AGENTS.md` | *How do we work here?* | the devkit, per project | the engineering standard changes |
+| `AGENTS.md` | *How do we work here?* | the project, using reviewed kit instructions and references | working instructions or adopted policy changes |
 | `openspec/specs/` | *What must the system do?* | OpenSpec, from archived changes | a requirement is accepted |
 | `openspec/changes/<name>/` | *What are we doing now, and why?* | you, per change | one change exists and then is archived |
 | `docs/explanation/decisions/` | *Why is it built this way?* | a human, per decision | a decision is revisited |
 
-## AGENTS.md is a standard, not a plan
+## AGENTS.md is a project contract, not a plan
 
 `AGENTS.md` states the rules that outlive any single change: reuse before building,
 small reviewable diffs, every behavior change covered by a test, never weaken a check,
 keep documentation in step. It names no feature, no model and no provider, so it can
 be read by any harness and stays true next release.
+
+In the target ecosystem, general engineering knowledge has a separate canonical
+source; project instructions route to adopted local policy and Dev Kit owns the
+delivery integration. See the [vision](../vision.md#ecosystem-architecture).
+The v0.1 overlay still supplies its baseline rules.
 
 Putting a task list there would mean rewriting shared policy for every feature. That
 is why the shared file says what "done" means and not what is next.
@@ -59,11 +64,11 @@ the requirement.
 So the split is:
 
 - behavioral promise → `openspec/specs/`
-- engineering standard → `AGENTS.md`
+- project working instructions and adopted policy routing → `AGENTS.md`
 - architectural rationale → ADR under `docs/explanation/decisions/`
 - work in progress → `openspec/changes/<name>/`
 
-## Why no orchestrator or second tracker
+## Why v0.1 has no orchestrator or second tracker
 
 Every extra layer would need its own state, its own update path and its own
 consistency check against the other three. OpenSpec already validates its own
@@ -80,4 +85,6 @@ What that buys:
 
 The trade-off is that OpenSpec's file layout and schema are not ours to change. That
 is the point: the devkit configures and documents a maintained tool instead of
-building one.
+building one. The target platform will configure and integrate an existing
+orchestrator for recoverable execution, without creating a second specification
+or task authority.

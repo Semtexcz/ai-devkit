@@ -1,7 +1,9 @@
 # Product vision
 
-`ai-devkit` is a portable, versioned integration platform for progressively
-autonomous software development.
+`ai-devkit` is a portable, versioned integration and orchestration platform
+for progressively autonomous software delivery. Its target product is a complete,
+configured development system, not a collection of coding guidelines or a new
+orchestration engine.
 
 The strategic target is **autonomous software delivery**: a person states a
 requirement, answers the questions that genuinely need a human, authorizes the
@@ -36,6 +38,47 @@ programmer or agent operator. That means:
 
 The human does not become a queue operator. A platform that needs a human to
 start each step has not delivered this vision, however productive each step is.
+
+## Ecosystem architecture
+
+Dev Kit is the integration and execution layer of a modular engineering ecosystem.
+It selects, configures, composes and verifies independently maintained capabilities.
+It may distribute compatible versions of those capabilities as part of a ready-to-use
+development system; distribution does not transfer ownership of their source content.
+
+| Capability layer | Intended authoritative source |
+|---|---|
+| Language-independent software engineering knowledge, architecture, design, testing methodology, quality criteria and general engineering skills | Separate `ai-software-engineering-kit` repository (planned) |
+| Language-specific practices, configuration, tooling and technical verification | [ai-python-kit](https://github.com/Semtexcz/ai-python-kit) for Python; future language kits as justified |
+| Documentation engineering and related skills | [ai-docs-kit](https://github.com/Semtexcz/ai-docs-kit) |
+| Project planning, traceability and planning governance where adopted | [ai-project-planner](https://github.com/Semtexcz/ai-project-planner) |
+| Capability composition, integration configuration, delivery lifecycle and end-to-end compatibility | `ai-devkit` |
+| Execution state, scheduling, recovery and agent coordination | An evaluated existing orchestrator, configured through Dev Kit |
+
+General engineering knowledge has a different reason to change and release cadence
+from automation infrastructure. It belongs in its own repository and must be useful
+without Dev Kit, an orchestrator or a particular language. Technology-specific and
+documentation kits likewise retain their independent installation and evolution.
+Dev Kit owns its integration contracts and delivery workflows, not the general
+engineering knowledge or language-specific gate implementations it consumes.
+
+Reuse-first applies equally to knowledge and tools: prefer maintained standards,
+existing Agent Skills and established engineering practices, then configure or
+compose them, extending or writing only what is demonstrably missing. Review
+licensing, source provenance and applicability. Adopt versioned references or
+reviewed, pinned local snapshots when offline use needs the content; do not
+maintain divergent editable copies or require routine remote fetching.
+
+Composition must preserve project-owned files and settings, explicit policy
+authority, independent verification and reversible updates. Resolve conflicting
+owners, versions and native configurations before activation. Do not stack
+overlays that claim the same files or checks. The existing v0.1 Python script
+overlay is a historical, supported baseline within its documented scope, not the
+target architecture or evidence of compatibility with the sibling kits.
+
+This allocation is the strategic direction, not a claim that the separate
+engineering repository, capability composition, or orchestrator integration
+already exists. Implementation still requires approved scope and evidence.
 
 ## The autonomous development lifecycle
 
@@ -74,13 +117,14 @@ names the milestone that would make it real; see the [roadmap](plans/roadmap.md)
 - Independent review before a change is considered ready.
 - Final human product acceptance.
 
-Responsibility for those capabilities does not belong to `ai-devkit`:
+Dev Kit is responsible for making the integrated delivery system work. The
+underlying capabilities and authoritative state remain with their native owners:
 
 | Capability | Owner |
 |---|---|
 | Behavioral specifications and change tasks | OpenSpec |
 | Execution, provider access, sessions, credentials | Native agent harnesses |
-| Scheduling, task execution state, retries, pending questions, approvals, recovery | A future orchestrator, selected only when that milestone is approved |
+| Scheduling, task execution state, retries, pending questions, recording approvals, recovery | A future orchestrator, selected only when that milestone is approved |
 | Deterministic technical evidence | Existing verification tools and CI |
 | Product decisions, consequential authorizations, final acceptance | The human |
 
@@ -89,6 +133,14 @@ maintained solutions are evaluated on evidence: durable state, restart recovery,
 bounded retries, human approval gates, a messaging surface, harness and model
 neutrality, licensing and maintenance. Cezar and Vibe Kanban are candidates, not
 commitments, and naming one here makes nothing a dependency.
+
+The target deliverable includes the selected orchestrator configured and integrated
+with the adopted kits, native harnesses, specifications, verification and human
+approval boundaries. A supported workstation or server/VPS deployment should be
+reproducible, with documented setup, operation, upgrades and recovery. Merely
+listing an orchestrator or documenting how to install it separately would not
+satisfy this target. Reuse its native server, state, messaging and dashboard
+capabilities where they meet the requirements; do not build a competing runtime.
 
 The existing foundation must stay useful without an orchestrator: every v0.1
 capability works with no coordinating process, and no milestone may make a
@@ -139,13 +191,19 @@ configuration.
 3. **Extend** it only where the maintained behavior stops.
 4. **Build** only project-specific policy.
 
-Custom code is the last resort, and the maintained surface stays small. The
-platform owns the integration, the standards, the templates, their compatibility
-tests and their documentation; it does not own the work those tools do.
+Custom code and original knowledge are the last resort, and the maintained surface
+stays small. The platform owns composition, integration-specific standards,
+configuration, delivery workflows, compatibility tests and its own documentation;
+it does not own the work performed by the integrated tools or their canonical
+engineering knowledge.
 
 | Concern | Authoritative owner |
 |---|---|
-| Versioned integration, engineering standards, templates, compatibility tests, documentation | `ai-devkit` |
+| Versioned composition, delivery workflows, integration templates/configuration, compatibility tests and platform documentation | `ai-devkit` |
+| General engineering knowledge and quality criteria | Planned `ai-software-engineering-kit` |
+| Language-specific policies, skills and gate integration | The relevant language kit (initially `ai-python-kit`) |
+| Documentation methods and skills | `ai-docs-kit` |
+| Planning methods and governance where adopted | `ai-project-planner`; OpenSpec retains its assigned specification/change authority |
 | A product's requirements, application code, tests, documentation and releases | That product repository |
 | Approved behavioral specifications and change tasks | OpenSpec |
 | Execution, provider access, sessions and credentials | Native agent harnesses and their own credential stores |
@@ -176,12 +234,18 @@ Duplicating an authoritative owner is a defect, not a convenience.
 - a coding agent, a harness fork or a universal agent framework;
 - a custom LLM gateway, model router or credential manager;
 - a custom task-management system, workflow state machine or policy resolver;
-- a hosted service, a deployment platform or an infrastructure provider;
+- a proprietary hosted service, general-purpose deployment platform or
+  infrastructure provider (configuring an existing orchestrator on a supported
+  workstation or server is part of the target);
 - a replacement for a product repository's requirements, code, tests and
   releases, or for OpenSpec's change record;
-- a hard dependency on any single vendor, model, provider or account.
+- a hard dependency on any single vendor, model, provider or account;
+- a monolithic repository of general engineering, language-specific,
+  documentation or planning knowledge maintained elsewhere.
 
-A future orchestrator is evaluated and configured, not written here.
+An existing orchestrator is to be evaluated, configured and integrated, not
+written here. The selected components form a working system only once the
+integration has been verified.
 
 ## How success is measured
 
@@ -204,8 +268,8 @@ evidence, the honest statement is that the metric is unmeasured.
 
 ## Where this vision stands today
 
-v0.1.0 implements the foundation the vision builds on: pinned tools, engineering
-rules, one project overlay, OpenSpec as the requirement and change record,
+v0.1.0 implements the foundation the vision builds on: pinned tools, baseline
+engineering rules, one project overlay, OpenSpec as the requirement and change record,
 deterministic verification locally and in CI, and documentation. It does not
 deliver autonomy, orchestration, messaging, a dashboard, durable run state or
 unattended execution. The [roadmap](plans/roadmap.md) records the baseline, the

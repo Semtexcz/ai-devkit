@@ -20,6 +20,12 @@ only changelog.
 
 ### Changed
 
+- Clarified the strategic ownership model in the product vision and roadmap:
+  Dev Kit integrates independent engineering capabilities and an existing
+  orchestrator; general engineering knowledge has a separate planned source
+  repository. [ADR 0003](docs/explanation/decisions/0003-ecosystem-composition.md)
+  records the decision. No runtime, overlay or release behavior changed.
+
 ### Fixed
 
 ## [0.1.0] - 2026-11-07

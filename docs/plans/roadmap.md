@@ -104,11 +104,13 @@ the tagged commit, and the human [tag publication](../releases/v0.1.0.md#publish
 throwaway project renders from the tag, records `_commit: v0.1.0` and reports
 `Project is up-to-date!`; `CHANGELOG.md` describes the tagged version.
 
-## M1 — Engineering maturity
+## M1 — Engineering maturity and capability composition
 
 **Outcome.** Ordinary project work becomes cheaper and more reliable per change:
 the same standards are reusable across real projects, an agent loads less
-irrelevant context, and the checks catch more before a review does.
+irrelevant context, and the checks catch more before a review does. Independently
+maintained engineering capabilities are composable without competing policy or
+verification owners.
 
 **Baseline.** v0.1 supplies `AGENTS.md`, one overlay, OpenSpec's generated
 skills, the generated project's seven-check verification contract and a
@@ -117,9 +119,11 @@ implement bounded, stop after two failed repairs and hand the evidence on — as
 documented rule rather than an engine.
 
 **Gaps.**
-- Skills are whatever OpenSpec generates; there are no devkit-owned reusable
-  procedures for orienting, implementing, verifying, reviewing or capturing a
-  lesson.
+- General engineering knowledge and Python-specific capabilities are not yet
+  integrated from their independent owners. The existing script overlay carries
+  baseline rules and checker configuration that overlap those future integrations.
+- OpenSpec supplies generated skills and the evidence-bound handoff supplies a
+  delivery procedure. Further reusable procedures need ownership and reuse review.
 - Context loading is a prose instruction ("read only what the task needs"), not a
   measured or routed budget, so cost per change is unmeasured.
 - The workflows are documented but only exercised by this repository's own
@@ -127,17 +131,24 @@ documented rule rather than an engine.
 - A recurring failure becomes a prompt or a paragraph; the project has no
   explicit rule that prefers an executable check over documentation.
 
-**Dependencies.** At least two real generated projects as evidence; a decision on
-whether skills belong to OpenSpec, to the overlay or to the devkit; a
-measurement of context cost that does not require an orchestrator.
+**Dependencies.** At least two real generated projects as evidence; reviewed
+versions of the independent capabilities needed by the selected profiles; an
+explicit ownership and migration decision for the existing script overlay; and
+a measurement of context cost that does not require an orchestrator. The
+[ecosystem architecture](../vision.md#ecosystem-architecture) assigns general
+engineering knowledge to a separate planned kit. Evaluate maintained upstream
+standards and skills before adding new content or workflows.
 
-**Acceptance.** Reusable procedures exist and are validated as files, not copied
-by hand; a measured context bundle exists for at least one real change; every
+**Acceptance.** A versioned, reviewed composition of the needed independent
+capabilities works with a single owner per policy, file and gate. Standalone use
+and compatible updates are demonstrated without an orchestrator. Reusable
+procedures are validated as files with provenance; a measured context bundle
+exists for at least one real change; every
 recurring failure discovered during the milestone is recorded as an executable
 check where one is possible; a decision record states what was rejected and why.
 
-**Provisional.** No skill library, context router or policy resolver is approved
-by this page; the reference lessons in
+**Provisional.** No new skill library, integration implementation, context router
+or policy resolver is authorized by this page; the reference lessons in
 [Lessons from `_ai_project_template`](../explanation/lessons-from-ai-project-template.md)
 show why each was deferred.
 
@@ -156,7 +167,7 @@ check`, CI, and the native harnesses.
 
 **Gaps.** No durable run state, no scheduling, no bounded retry loop, no pending
 question queue, no messaging surface, no dashboard and no cost aggregation. The
-orchestrator is unselected.
+orchestrator is unselected and has not been configured or integrated.
 
 **Dependencies.**
 - A human decision to start the milestone.
@@ -169,7 +180,10 @@ orchestrator is unselected.
   duplicated in Git, in a harness session and in a dashboard.
 - A cost policy fed by harness-reported usage, with no invented price table.
 
-**Acceptance.** For one approved change: bounded implementation and repair with an
+**Acceptance.** Install and configure a pinned, evaluated orchestrator with the
+adopted capabilities, native harnesses, specification authority and verification
+commands; demonstrate the integrated system rather than just an installation guide.
+For one approved change: bounded implementation and repair with an
 escalation when the bound is exhausted; a review performed without the
 implementer's session state and reported as findings before a readiness verdict;
 one clarification round-trip through the messaging interface, recorded as durable
@@ -178,8 +192,9 @@ an approval that only a human could produce; dashboard or messaging status
 matching the actual repository and verification state; measured human
 interactions and cost per accepted delivery for that change.
 
-**Provisional.** Which orchestrator, if any, and which messaging transport are
-open decisions.
+**Provisional.** Which existing orchestrator and messaging transport meet the
+requirements are open decisions; failure to find a suitable solution pauses or
+resequences the integration rather than authorizing a custom runtime.
 
 ## M3 — Parallel autonomous delivery
 
@@ -230,7 +245,9 @@ trail of consequential actions and no alerting.
 operations decision for secrets, backups and upgrades; a safety decision for
 budgets, limits and stop conditions.
 
-**Acceptance.** A multi-day unattended run completes and survives at least one
+**Acceptance.** A reproducible deployment of the configured system on the approved
+workstation or server/VPS target is documented and exercised. A multi-day
+unattended run completes and survives at least one
 reboot; durable state restores from backup into a working run; budget exhaustion
 stops work and raises a human decision rather than continuing; every
 consequential action appears in an audit trail with its authorization; the human
@@ -256,10 +273,13 @@ not add orchestration, and autonomy must never wait on them.
 Rules for this track:
 
 - A profile is added when a real project needs it, never to complete a matrix.
-- Each profile keeps the same verification contract and the same ownership
-  boundaries; a new profile adds configuration, not a second workflow.
+- Prefer the relevant independent language kit for technical profiles. Dev Kit
+  owns their integration and the delivery workflow, not a parallel language
+  policy or checker stack. Direct stacking of overlapping overlays is not supported
+  until a reviewed migration proves compatibility.
 - Packaging, publishing and containers stay the generated project's decisions.
-  The devkit supplies standards, not a release process it then owns.
+  Dev Kit integrates the applicable standards and tools without taking over
+  their canonical ownership.
 
 ## Milestone gates
 
@@ -279,7 +299,7 @@ not support it: a simpler implementation, a different order or a different tool
 may be the right answer, and that decision is legitimate. The strategic objective
 does not change with it. Highly autonomous software delivery remains the
 long-term objective, and the platform is judged by the human attention one
-accepted delivery requires. Which orchestrator, if any, carries it is not
+accepted delivery requires. Which maintained orchestrator carries it is not
 predetermined, and economic feasibility, reliability, safety and implementation
 scope stay subject to evidence. An approach that fails is revised — its
 implementation, its sequencing or its tool choice — rather than quietly treated

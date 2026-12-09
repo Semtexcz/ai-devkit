@@ -1,6 +1,6 @@
 [project]
 site_name = "ai-devkit"
-site_description = "A portable, versioned integration platform and engineering standards for progressively autonomous software development."
+site_description = "A portable, versioned integration platform for progressively autonomous software delivery."
 site_author = "ai-devkit maintainers"
 docs_dir = "docs"
 site_dir = "site"
@@ -44,6 +44,7 @@ nav = [
     { "Lessons from _ai_project_template" = "explanation/lessons-from-ai-project-template.md" },
     { "ADR 0001: minimal configuration-first devkit" = "explanation/decisions/0001-minimal-devkit.md" },
     { "ADR 0002: script project overlay" = "explanation/decisions/0002-script-project-overlay.md" },
+    { "ADR 0003: ecosystem composition" = "explanation/decisions/0003-ecosystem-composition.md" },
     { "ai-devkit v0.1 implementation plan (historical)" = "plans/ai-devkit-v0.1.md" },
   ] },
   { "Releases" = [

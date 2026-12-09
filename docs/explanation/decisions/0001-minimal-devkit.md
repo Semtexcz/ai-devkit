@@ -1,6 +1,7 @@
 # 0001 — Minimal configuration-first devkit
 
-- **Status:** Accepted
+- **Status:** Accepted for the v0.1 baseline; strategic scope clarified by
+  [ADR 0003](0003-ecosystem-composition.md).
 - **Date:** 2026-11-05
 
 ## Context

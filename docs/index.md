@@ -1,12 +1,10 @@
 # ai-devkit documentation
 
-`ai-devkit` is a portable, versioned collection of development configurations,
-engineering rules, documentation and a small project overlay. It composes
-maintained tools instead of implementing a development framework.
-
-This site documents the repository itself: the pinned toolchain that makes the
-maintainer environment reproducible, and the standards that will be applied to
-generated Python projects.
+`ai-devkit` is a portable, versioned integration platform for autonomous
+software delivery. The target is a configured system composing independent
+engineering capabilities and an existing orchestrator, not a custom development
+framework. The current v0.1 baseline is the pinned development toolchain and a
+small Python script overlay; the target integration is not implemented.
 
 The target is autonomous software delivery, not merely more productive manual
 coding. Read the [product vision](vision.md) for the mission, the target
@@ -94,6 +92,8 @@ Repository records that are not tutorial content:
   configuration-first.
 - [ADR 0002](explanation/decisions/0002-script-project-overlay.md) — what the
   overlay may render and how provenance works.
+- [ADR 0003](explanation/decisions/0003-ecosystem-composition.md) — strategic
+  integration and independent capability ownership.
 - [Historical ai-devkit v0.1 implementation plan](plans/ai-devkit-v0.1.md) — the
   implementation record for the implemented baseline; its backlog is spent.
 - `examples/agents/` — credential-free OpenCode and Codex configuration
